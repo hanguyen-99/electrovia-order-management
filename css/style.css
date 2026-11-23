@@ -161,3 +161,161 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
   .footer-inner { padding-top: 23px; padding-bottom: 23px; min-height: 0; flex-wrap: wrap; }.footer-inner p { order: 3; width: 100%; }
 }
 @media (max-width: 390px) { .feature-grid { grid-template-columns: 1fr; }.hero h1 { font-size: 37px; } }
+
+.xapp-notification {
+  margin: 24px auto 0;
+  max-width: 560px;
+  padding: 22px;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  border-radius: 16px;
+  background: #f0fdf4;
+  color: #14532d;
+  text-align: center;
+}
+
+.xapp-notification[hidden] {
+  display: none;
+}
+
+.xapp-notification-title {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+
+
+/* ========================================
+   ElectroVia - xApp Notification
+======================================== */
+
+#xapp-notification[hidden] {
+  display: none !important;
+}
+
+#xapp-notification {
+  position: relative;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  width: min(90%, 520px);
+  margin: 28px auto;
+  padding: 26px 30px;
+
+  text-align: center;
+  color: #ffffff;
+
+  background: linear-gradient(135deg, #073b63, #087eaa);
+  border: 2px solid #39c6f2;
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 0 5px rgba(57, 198, 242, 0.12),
+    0 12px 35px rgba(0, 70, 120, 0.3);
+
+  animation: xapp-appear 0.45s ease-out,
+             xapp-glow 2s ease-in-out infinite;
+}
+
+#xapp-notification p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#open-xapp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 230px;
+  padding: 15px 26px;
+
+  color: #073b63 !important;
+  background: #ffffff;
+
+  border: 2px solid #ffffff;
+  border-radius: 50px;
+
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+
+  transition: all 0.25s ease;
+}
+
+#open-xapp-link::before {
+  content: "↗";
+  font-size: 21px;
+  font-weight: 900;
+}
+
+#open-xapp-link:hover {
+  color: #ffffff !important;
+  background: #0798c8;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.25);
+}
+
+#open-xapp-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 5px;
+}
+
+@keyframes xapp-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes xapp-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 5px rgba(57, 198, 242, 0.12),
+      0 12px 35px rgba(0, 70, 120, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(57, 198, 242, 0.2),
+      0 12px 40px rgba(0, 130, 190, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #xapp-notification {
+    animation: none;
+  }
+
+  #open-xapp-link {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  #xapp-notification {
+    width: 100%;
+    padding: 22px 16px;
+  }
+
+  #xapp-notification p {
+    font-size: 15px;
+  }
+
+  #open-xapp-link {
+    width: 100%;
+    min-width: unset;
+  }
+}
+

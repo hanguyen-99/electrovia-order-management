@@ -153,7 +153,16 @@
         </div>
         <div class="eva-languages"><span>EN</span><span>DE</span><small>English & German</small></div>
       </div>
+
       <p class="widget-hint">Your browser may ask for microphone permission before the call starts.</p>
+
+      <div id="xapp-notification" class="xapp-notification" hidden>
+        <p>Please click to the button below to Open Order Screen.</p>
+        <a id="open-xapp-link" class="button" href="#" target="_blank"
+           rel="noopener noreferrer">
+          Open Order Screen
+        </a>
+      </div>
     </section>
   </main>
 
@@ -167,14 +176,30 @@
 
   <!-- Cognigy Click-to-Call Widget -->
   <script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
+  <script src="./js/xapp-listener.js"></script>
+
   <script>
-    window.addEventListener("load", function () {
-      if (window.initWebRTCWidget) {
-        window.initWebRTCWidget("https://cognigy-endpoint-jp1.nicecxone.com/d7e43568ce90996617619e4823e77d9e452d17605b5d31b23c1be5328c86715c");
-      } else {
-        console.error("Cognigy WebRTC Widget failed to load.");
-      }
-    });
+    window.addEventListener("load", async () => {
+    if (!window.initWebRTCWidget) {
+      console.error("Cognigy Widget is unavailable.");
+      return;
+    }
+
+    try {
+      const widget = await window.initWebRTCWidget(
+        "https://cognigy-endpoint-jp1.nicecxone.com/d7e43568ce90996617619e4823e77d9e452d17605b5d31b23c1be5328c86715c"
+      );
+
+      console.log("Cognigy Widget initialized.");
+
+      // Register xApp event listener
+      window.attachElectroViaXAppListener(widget);
+
+    } catch (error) {
+      console.error("Widget initialization failed:", error);
+    }
+  });
+    
 
     // Forward the page CTA to the call button rendered by the Cognigy widget.
     // The widget exposes this CSS class for UI customization; verify it against
